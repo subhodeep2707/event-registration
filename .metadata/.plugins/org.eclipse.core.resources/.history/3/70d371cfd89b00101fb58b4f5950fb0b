@@ -1,0 +1,33 @@
+package com.event.registration.controller;
+
+import com.event.registration.model.Registration;
+import com.event.registration.service.RegistrationService;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api")
+@CrossOrigin(origins = "*")
+public class RegistrationApiController {
+
+    private final RegistrationService registrationService;
+    private List<Registration> registrations;
+
+    public RegistrationApiController(RegistrationService registrationService) {
+        this.registrationService = registrationService;
+        this.registrations = registrationService.loadRegistrations();
+    }
+
+    @PostMapping("/register")
+    public Registration register(@RequestBody Registration registration) {
+        registrations.add(registration);
+        registrationService.saveRegistrations(registrations);
+        return registration;
+    }
+
+    @GetMapping("/registrations")
+    public List<Registration> getRegistrations() {
+        return registrations;
+    }
+}

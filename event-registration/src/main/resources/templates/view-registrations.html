@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>View Registrations</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            padding: 50px;
+        }
+        .container {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 400px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ccc;
+        }
+        th {
+            background: #4CAF50;
+            color: white;
+        }
+        tr:hover {
+            background: #f1f1f1;
+        }
+        .back-btn {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background: #2196F3;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .back-btn:hover {
+            background: #0b7dda;
+        }
+    </style>
+    <script>
+        async function loadRegistrations(){
+            try {
+                const response = await fetch("/api/registrations");
+                if(!response.ok) throw new Error("Failed to load registrations");
+                const data = await response.json();
+                const tbody = document.getElementById("registrationsBody");
+                tbody.innerHTML = "";
+                data.forEach((reg, index)=>{
+                    const row = document.createElement("tr");
+                    row.innerHTML = `<td>${index+1}</td><td>${reg.name}</td><td>${reg.email}</td>`;
+                    tbody.appendChild(row);
+                });
+            } catch(err){
+                alert(err.message);
+            }
+        }
+
+        window.onload = loadRegistrations;
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Registered Users</h1>
+        <table>
+            <thead>
+                <tr><th>#</th><th>Name</th><th>Email</th></tr>
+            </thead>
+            <tbody id="registrationsBody"></tbody>
+        </table>
+        <!-- Thymeleaf-compatible back button -->
+        <button class="back-btn" th:onclick="|window.location.href='/'|">Back to Registration</button>
+    </div>
+</body>
+</html>
